@@ -18,7 +18,7 @@ Rebuild with `./build.sh --no-cache` to refresh Claude Code.
 
 ## Git and GitHub (optional)
 
-**On the host**, create a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) with an expiry and Contents: Read-only for selected repositories. Pushing requires Contents: Read and write. Exit Fedora first, then run from the repository root in Bash or zsh. Paste the token only at the hidden prompt.
+**On the host**, create a PAT [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) with an expiry and the chosen permissions. Take note of the TOKEN once provided.
 
 ```bash
 bash -c 'read -rsp "GitHub token: " token && echo && test -n "$token" && printf %s "$token" | podman secret create github-token -'
@@ -26,8 +26,7 @@ podman secret ls
 WITH_GITHUB=1 ./run.sh
 ```
 
-**Inside Fedora**, replace both placeholders with your name and [GitHub email or private noreply address](https://github.com/settings/emails). Commit identity and HTTPS authentication are separate.
-
+**Inside Fedora**, replace both placeholders with name and [GitHub email or private noreply address](https://github.com/settings/emails).
 ```bash
 git config --global user.name "Your Name"
 git config --global user.email "your-email@example.com"
