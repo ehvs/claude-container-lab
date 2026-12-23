@@ -7,3 +7,21 @@ workspace/
 .ssh/
 .claude/
 .DS_Store
+
+# Kubernetes and OpenShift
+.kube/
+kubeconfig
+*.kubeconfig
+kubeconfig.*
+
+# Local credentials
+secrets/
+credentials/
+*.token
+*.p12
+*.pfx
+
+# Temporary files
+*.tmp
+*.swp
+*~
