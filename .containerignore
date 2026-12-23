@@ -1,0 +1,9 @@
+.git
+workspace/
+.env
+.env.*
+*.pem
+*.key
+.ssh/
+.claude/
+.DS_Store
