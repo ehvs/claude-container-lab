@@ -39,9 +39,9 @@ To rotate, exit containers using the secret, revoke the old token on GitHub, run
 
 ## OpenShift - serviceaccount `observer` 
 
-On the host, use a trusted `oc` login and an existing. Review the [policy](openshift/observer/clusterrole.yaml) first: access includes logs and workloads across **all current and future namespaces**. These can contain sensitive data even without Secret access.
+On the host, use a trusted `oc` login and an existing. Review the [policy](openshifts/observer/clusterrole.yaml) first: access includes logs and workloads across **all current and future namespaces**. These can contain sensitive data even without Secret access.
 
-- Refer to [instructions on how setup the service account](openshift/observer/README.md) for roles and clusterroles.
+- Refer to [instructions on how setup the service account](openshifts/observer/README.md) for roles and clusterroles.
 
 ## Go
 
