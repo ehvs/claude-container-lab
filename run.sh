@@ -9,7 +9,6 @@ args=()
 case "$#:${1:-}" in
   0:) args=(-e KUBECONFIG=/dev/null) ;;
   1:--observer)
-    NS=research
     SA=claude-observer
     ctx=$(oc config current-context)
     hostoc() { oc --context="$ctx" "$@"; }
