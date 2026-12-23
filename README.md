@@ -2,6 +2,8 @@
 
 Run Claude Code in Fedora with Podman. Projects live in `workspace/`; the `claude-home` volume keeps your login and settings between sessions.
 
+![Project overview showing a Linux or macOS host running Claude Code in Fedora 43 on rootless Podman, with workspace and home storage mounts and optional GitHub and OpenShift connections.](docs/project-overview.png)
+
 ## Start locally
 
 Use Bash and rootless Podman on Linux or macOS (start your Podman machine first). The image build installs `oc` and `kubectl` for the container architecture.
