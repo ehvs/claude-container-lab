@@ -6,10 +6,12 @@ The idea is to never mount admin credentials into the container.
 ## commands
 ```
 CTX="$(oc config current-context)"
-./openshift/observer/provision.sh "$CTX" research --diff
-./openshift/observer/provision.sh "$CTX" research
-./openshift/observer/provision.sh "$CTX" research --apply
-./openshift/observer/verify.sh "$CTX" default
-```
+export OBSERVER_NAMESPACE=claude-lab
 
-- `research` is nothing but a dummy namespace
+./openshift/observer/provision.sh "$CTX" "$OBSERVER_NAMESPACE"
+./openshift/observer/provision.sh "$CTX" "$OBSERVER_NAMESPACE" --diff
+./openshift/observer/provision.sh "$CTX" "$OBSERVER_NAMESPACE" --apply
+
+./openshift/observer/verify.sh "$CTX"
+./run.sh --observer
+```
