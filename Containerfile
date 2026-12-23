@@ -31,6 +31,7 @@ FROM fedora:43
 RUN dnf -y update && \
     dnf -y install \
         bash \
+        bash-completion \
         curl \
         git \
         gh \
@@ -39,6 +40,7 @@ RUN dnf -y update && \
         python3 \
         python3-pip \
         python3-devel \
+        golang \
         gcc \
         gcc-c++ \
         make \
@@ -78,8 +80,11 @@ RUN chmod 755 /usr/local/bin/claude
 # Manage Claude updates through image rebuilds
 ENV DISABLE_AUTOUPDATER=1
 
-# Prefer system-installed executables
-ENV PATH="/usr/local/bin:${PATH}"
+# Golang environment
+ENV GOPATH=/home/developer/go
+
+# System executables and Go tools
+ENV PATH="/usr/local/bin:${PATH}:${GOPATH}/bin"
 
 # ============================================================
 # Kubernetes and OpenShift clients
@@ -122,7 +127,13 @@ USER developer
 
 WORKDIR /workspace
 
-# Verify Claude works as the non-root user
-RUN /usr/local/bin/claude --version
+# Verify development environment
+RUN claude --version && \
+    go version && \
+    command -v gofmt && \
+    git --version && \
+    gh --version && \
+    oc version --client && \
+    kubectl version --client
 
 CMD ["/bin/bash", "--rcfile", "/etc/claude-bashrc", "-i"]
