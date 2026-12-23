@@ -64,8 +64,6 @@ CONFIG
     ;;
   *) echo "Usage: $0 [--observer]" >&2; exit 2 ;;
 esac
-if [[ ${WITH_GITHUB:-0} == 1 ]]; then args+=(--secret github-token,type=env,target=GH_TOKEN); fi
-if [[ $(uname) == Linux ]]; then args+=(--userns=keep-id:uid=$(id -u),gid=1000); fi
 mkdir -p "$WORKSPACE"
 if ! podman volume exists "$VOLUME"; then
     podman volume create "$VOLUME"
@@ -76,5 +74,6 @@ podman run --rm -it \
     -v "$WORKSPACE:/workspace:rw" \
     -v "$VOLUME:/home/developer:rw" \
     "${args[@]}" \
+    --secret github-token,type=env,target=GH_TOKEN \
     -w /workspace --cap-drop=ALL --security-opt=no-new-privileges \
     --pids-limit=512 --memory=8g --cpus=4 "$IMAGE"
