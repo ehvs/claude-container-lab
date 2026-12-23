@@ -113,6 +113,11 @@ RUN set -eux; \
     oc version --client | grep -Eq '^Client Version: 4\.'; \
     kubectl version --client
 
+# Bash completions
+RUN mkdir -p /etc/bash_completion.d && \
+    oc completion bash > /etc/bash_completion.d/oc && \
+    kubectl completion bash > /etc/bash_completion.d/kubectl && \
+    gh completion -s bash > /etc/bash_completion.d/gh
 # ============================================================
 # Bash configuration
 # ============================================================
