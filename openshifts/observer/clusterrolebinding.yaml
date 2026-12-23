@@ -9,4 +9,4 @@ roleRef:
 subjects:
 - kind: ServiceAccount
   name: claude-observer
-  namespace: research
+  namespace: ${OBSERVER_NAMESPACE}
