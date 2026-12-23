@@ -1,7 +1,8 @@
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: claude-observer
+  name: ocp-bot
+  namespace: ${OCP_BOT_NAMESPACE}
 rules:
   - apiGroups: ['']
     resources: [pods, services, resourcequotas]

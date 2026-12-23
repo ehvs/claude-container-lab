@@ -1,20 +1,21 @@
-# the Service Account observer
+# OpenShift ServiceAccount `ocp-bot`
 
-Run from the repository root in an authorized admin shell. Requires a recent oc supporting auth can-i --subresource, impersonation rights and an existing research project. 
-The idea is to never mount admin credentials into the container.
+Run from the repository root with `oc` and `envsubst` installed on the host. Use an account authorized to apply the manifests in an existing OpenShift project. Launching the lab with `--ocp-bot` also requires host `jq` and permission to request a token for the ServiceAccount. The container receives a temporary ServiceAccount kubeconfig.
 
-## commands
-```
+## Commands
+
+```bash
 CTX="$(oc config current-context)"
-export OBSERVER_NAMESPACE=claude-lab
+export OCP_BOT_NAMESPACE=claude-lab
 
-./openshift/observer/provision.sh "$CTX" "$OBSERVER_NAMESPACE"
-./openshift/observer/provision.sh "$CTX" "$OBSERVER_NAMESPACE" --diff
-./openshift/observer/provision.sh "$CTX" "$OBSERVER_NAMESPACE" --apply
+./openshifts/ocp-bot/provision.sh "$CTX" "$OCP_BOT_NAMESPACE"
+./openshifts/ocp-bot/provision.sh "$CTX" "$OCP_BOT_NAMESPACE" --diff
+./openshifts/ocp-bot/provision.sh "$CTX" "$OCP_BOT_NAMESPACE" --apply
 
-./openshift/observer/verify.sh "$CTX"
-./run.sh --observer
+./run.sh --ocp-bot
 ```
+
+Set `OCP_BOT_NAMESPACE` to the project you provisioned if it differs from `claude-lab`. The launcher uses the current host `oc` context. Set `OCP_BOT_CA_FILE` to a CA certificate file if the container needs a different CA to trust the API server.
 
 ## Current grants
 
@@ -30,4 +31,4 @@ export OBSERVER_NAMESPACE=claude-lab
 | ClusterRole — OpenShift | `project.openshift.io`: `projects`; `apps.openshift.io`: `deploymentconfigs`; `config.openshift.io`: `clusteroperators`, `clusterversions`, `infrastructures`, `networks` | `get`, `list`, `watch` | Cluster-wide |
 | ClusterRole — machines and operators | `machine.openshift.io`: `machines`, `machinesets`, `machinehealthchecks`; `machineconfiguration.openshift.io`: `machineconfigpools`; `operators.coreos.com`: `clusterserviceversions`, `subscriptions`, `installplans` | `get`, `list`, `watch` | Cluster-wide |
 | ClusterRole — metrics | `metrics.k8s.io`: `pods`, `nodes` | `get`, `list` | Cluster-wide |
-| Role — namespaced subset | Core: `pods`, `services`, `resourcequotas`, `events`, `pods/log`; `apps`: `deployments`, `replicasets`, `statefulsets`; `batch`: `jobs`; `metrics.k8s.io`: `pods`; `events.k8s.io`: `events` | Mostly `get`, `list`; `watch` for events; `get` for `pods/log` | Observer namespace only; these permissions are already covered by the ClusterRole |
+| Role — namespaced subset | Core: `pods`, `services`, `resourcequotas`, `events`, `pods/log`; `apps`: `deployments`, `replicasets`, `statefulsets`; `batch`: `jobs`; `metrics.k8s.io`: `pods`; `events.k8s.io`: `events` | Mostly `get`, `list`; `watch` for events; `get` for `pods/log` | `ocp-bot` namespace only; these permissions are already covered by the ClusterRole |

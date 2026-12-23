@@ -4,7 +4,7 @@ Run Claude Code in Fedora with Podman. Projects live in `workspace/`; the `claud
 
 ## Start locally
 
-Use Bash and rootless Podman on Linux or macOS (start your Podman machine first). Create `bin/` and place a verified **Linux** OpenShift 4.x `oc` executable matching the container architecture in `bin/oc`. On macOS, the native Mac binary is for host use only.
+Use Bash and rootless Podman on Linux or macOS (start your Podman machine first). The image build installs `oc` and `kubectl` for the container architecture.
 
 ```bash
 ./build.sh
@@ -32,15 +32,15 @@ git config --global user.name "Your Name"
 git config --global user.email "your-email@example.com"
 ```
 
-Git settings persist in `claude-home`. Use HTTPS remotes. Each GitHub-enabled session exposes `GH_TOKEN` to all container processes, including Claude. Run `./run.sh` without the flag to omit it, or `WITH_GITHUB=1 ./run.sh --observer` for both integrations.
+Git settings persist in `claude-home`. Use HTTPS remotes. Each GitHub-enabled session exposes `GH_TOKEN` to all container processes, including Claude. Omit `WITH_GITHUB=1` to launch without the token. Use `WITH_GITHUB=1 ./run.sh --ocp-bot` for both integrations.
 
 To rotate, exit containers using the secret, revoke the old token on GitHub, run `podman secret rm github-token` on the host and repeat the creation step. Never commit tokens.
 
-## OpenShift - serviceaccount `observer` 
+## OpenShift ServiceAccount `ocp-bot`
 
-On the host, use a trusted `oc` login and an existing. Review the [policy](openshifts/observer/clusterrole.yaml) first: access includes logs and workloads across **all current and future namespaces**. These can contain sensitive data even without Secret access.
+On the host, use a trusted `oc` login and an existing OpenShift project. The ClusterRole grants read access to workloads and pod logs across current and future namespaces. It also grants `create` on selected core resources, including pods, namespaces, and persistent volumes. Pod creation can indirectly expose Secrets, subject to cluster admission policies. [ClusterRole](openshifts/ocp-bot/clusterrole.yaml)
 
-- Refer to [instructions on how setup the service account](openshifts/observer/README.md) for roles and clusterroles.
+See the [ServiceAccount setup instructions](openshifts/ocp-bot/README.md) to provision and run `ocp-bot`.
 
 ## Go
 

@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 }
 
 ctx=$1
-export OBSERVER_NAMESPACE=$2
+export OCP_BOT_NAMESPACE=$2
 mode=${3:---preview}
 
 case "$mode" in
@@ -19,7 +19,7 @@ esac
 
 ocx() { oc --context="$ctx" "$@"; }
 
-ocx get namespace "$OBSERVER_NAMESPACE" -o name
+ocx get namespace "$OCP_BOT_NAMESPACE" -o name
 
 shopt -s nullglob
 files=()
@@ -37,12 +37,12 @@ done
 render() {
     for f in "${files[@]}"; do
         printf '%s\n' '---'
-        envsubst '${OBSERVER_NAMESPACE}' < "$f"
+        envsubst '${OCP_BOT_NAMESPACE}' < "$f"
         printf '\n'
     done
 }
 
-echo "Context: $ctx | Namespace: $OBSERVER_NAMESPACE | Files: ${#files[@]}"
+echo "Context: $ctx | Namespace: $OCP_BOT_NAMESPACE | Files: ${#files[@]}"
 
 if [[ $mode == --diff ]]; then
     render | ocx diff -f -
