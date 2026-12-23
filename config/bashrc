@@ -5,6 +5,13 @@
 # Interactive shell check
 [[ $- != *i* ]] && return
 
+if [[ -r /usr/share/bash-completion/bash_completion ]]; then
+    source /usr/share/bash-completion/bash_completion
+fi
+
+bind 'set completion-ignore-case on'
+bind 'set show-all-if-ambiguous on'
+
 # Terminal colors
 if [[ -t 1 ]]; then
     export CLICOLOR=1
@@ -74,10 +81,3 @@ extract() {
         echo "File not found: $1"
     fi
 }
-
-# ==========================================
-# Welcome
-# ==========================================
-
-echo "Fedora development environment ready."
-
