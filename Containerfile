@@ -51,6 +51,10 @@ RUN dnf -y update && \
         gzip \
         ca-certificates \
         shadow-utils \
+        vim-enhanced \
+        unzip \
+        bzip2 \
+        xz \
     && dnf clean all
 
 # ============================================================
