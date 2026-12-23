@@ -31,29 +31,17 @@ WITH_GITHUB=1 ./run.sh
 ```bash
 git config --global user.name "Your Name"
 git config --global user.email "your-email@example.com"
-git config --global init.defaultBranch main
-gh auth status --hostname github.com
-gh auth setup-git --hostname github.com
-git config --global --get user.email
 ```
 
 Git settings persist in `claude-home`. Use HTTPS remotes. Each GitHub-enabled session exposes `GH_TOKEN` to all container processes, including Claude. Run `./run.sh` without the flag to omit it, or `WITH_GITHUB=1 ./run.sh --observer` for both integrations.
 
 To rotate, exit containers using the secret, revoke the old token on GitHub, run `podman secret rm github-token` on the host and repeat the creation step. Never commit tokens.
 
-## OpenShift observer (optional)
+## OpenShift - serviceaccount `observer` 
 
-On the host, use a trusted `oc` login and an existing, trusted `research` project. Review the [policy](openshift/observer/clusterrole.yaml) first: access includes logs and workloads across **all current and future namespaces**. These can contain sensitive data even without Secret access.
+On the host, use a trusted `oc` login and an existing. Review the [policy](openshift/observer/clusterrole.yaml) first: access includes logs and workloads across **all current and future namespaces**. These can contain sensitive data even without Secret access.
 
-```bash
-CTX="$(oc config current-context)"
-./openshift/observer/provision.sh "$CTX" research          # preview only
-./openshift/observer/provision.sh "$CTX" research --apply  # confirm ALL
-./openshift/observer/verify.sh "$CTX"
-./run.sh --observer
-# Inside Fedora:
-oc whoami  # system:serviceaccount:research:claude-observer
-```
+- Refer to [instructions on how setup the service account](openshift/observer/README.md) for roles and clusterroles.
 
 ## Go
 
